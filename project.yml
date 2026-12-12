@@ -1,0 +1,69 @@
+name: Monorama
+options:
+  bundleIdPrefix: dev.monorama
+  createIntermediateGroups: true
+  deploymentTarget:
+    macOS: "27.2"
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    MACOSX_DEPLOYMENT_TARGET: "27.2"
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_IDENTITY: "-"
+    SWIFT_STRICT_CONCURRENCY: minimal
+
+targets:
+  Monorama:
+    type: application
+    platform: macOS
+    sources:
+      - path: Monorama
+    info:
+      path: Monorama/Info.plist
+      properties:
+        CFBundleName: Monorama
+        CFBundleDisplayName: Monorama
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSMinimumSystemVersion: "27.2"
+        LSUIElement: true
+        NSHumanReadableCopyright: ""
+        NSSupportsAutomaticTermination: false
+        NSSupportsSuddenTermination: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.monorama.Monorama
+        PRODUCT_NAME: Monorama
+        ENABLE_HARDENED_RUNTIME: true
+        COMBINE_HIDPI_IMAGES: true
+
+  MonoramaTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: MonoramaTests
+    dependencies:
+      - target: Monorama
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.monorama.MonoramaTests
+        GENERATE_INFOPLIST_FILE: true
+
+schemes:
+  Monorama:
+    build:
+      targets:
+        Monorama: all
+        MonoramaTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      gatherCoverageData: false
+      targets:
+        - MonoramaTests

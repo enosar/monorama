@@ -1,0 +1,5 @@
+--indent 4
+--maxwidth 160
+--swiftversion 5.0
+--exclude .build,DerivedData,Monorama.xcodeproj
+--disable wrapMultilineStatementBraces

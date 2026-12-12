@@ -1,0 +1,41 @@
+included:
+  - Monorama
+  - MonoramaTests
+
+excluded:
+  - Monorama.xcodeproj
+  - .build
+  - DerivedData
+
+line_length: 220
+file_length: 1000
+type_body_length: 800
+function_body_length: 160
+cyclomatic_complexity: 30
+large_tuple: 3
+function_parameter_count: 7
+
+identifier_name:
+  min_length: 1
+  max_length: 60
+
+opt_in_rules:
+  - closure_spacing
+  - collection_alignment
+  - contains_over_first_not_nil
+  - empty_count
+  - empty_string
+  - explicit_init
+  - first_where
+  - identical_operands
+  - operator_usage_whitespace
+  - redundant_nil_coalescing
+  - toggle_bool
+  - trailing_closure
+  - unneeded_parentheses_in_closure_argument
+  - untyped_error_in_catch
+  - yoda_condition
+
+disabled_rules:
+  - todo
+  - trailing_comma

@@ -1,0 +1,50 @@
+name: CI
+
+# No `pull_request` trigger. Only collaborators can open PRs here anyway.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      run_tests:
+        description: Run the macOS 27 test suite (requires a matching runner)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: macos-15
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: brew install swiftlint swiftformat
+      - name: Lint
+        run: swiftlint --strict
+      - name: Format check
+        run: swiftformat --lint .
+
+  test:
+    # GitHub has no hosted macOS 27 image yet. Run this manually only when a
+    # matching runner (hosted or self-hosted) is available.
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_tests }}
+    runs-on: macos-27
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate project
+        run: xcodegen generate
+      - name: Build and test
+        run: |
+          DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
+          xcodebuild test -project Monorama.xcodeproj -scheme Monorama \
+            -destination 'platform=macOS'
