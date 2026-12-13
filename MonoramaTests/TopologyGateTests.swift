@@ -27,6 +27,7 @@ final class TopologyGateTests: XCTestCase {
 
     // MARK: - M04
 
+    // Invariants: INV-05.
     func testM04BurstCoalescesIntoOneEvaluationAfterSettle() {
         var gate = TopologyTriggerGate(settleInterval: 1.0, postActivationCooldown: 0)
 
@@ -41,6 +42,7 @@ final class TopologyGateTests: XCTestCase {
         XCTAssertFalse(gate.shouldEvaluate(at: at(3.0)), "One settled burst evaluates once")
     }
 
+    // Invariants: INV-05.
     func testM04EachTriggerEvaluatesAFreshSettledInventory() {
         for event in [TopologyEvent.launch, .wake, .displayConnected, .displayDisconnected, .displayConfigurationChanged] {
             var gate = TopologyTriggerGate(settleInterval: 1.0, postActivationCooldown: 0)
@@ -50,6 +52,7 @@ final class TopologyGateTests: XCTestCase {
         }
     }
 
+    // Invariants: INV-05.
     func testM04IntermediateIncompleteSnapshotsDoNotApplyProfiles() {
         var gate = TopologyTriggerGate(settleInterval: 1.0, postActivationCooldown: 5.0)
         // Start with only one of the two required displays attached.
@@ -97,6 +100,7 @@ final class TopologyGateTests: XCTestCase {
 
     // MARK: - M05
 
+    // Invariants: INV-05.
     func testM05EventsDuringPostActivationCooldownAreIgnored() {
         var gate = TopologyTriggerGate(settleInterval: 1.0, postActivationCooldown: 2.5)
         gate.noteActivationFinished(at: at(0))
@@ -113,6 +117,7 @@ final class TopologyGateTests: XCTestCase {
         XCTAssertTrue(gate.shouldEvaluate(at: at(4.0)))
     }
 
+    // Invariants: INV-05.
     func testM05SelfInflictedTopologyDoesNotCauseAnActivationLoop() {
         var gate = TopologyTriggerGate(settleInterval: 1.0, postActivationCooldown: 2.5)
         let displays = FakeDisplayService(displays: [Fixtures.panelA(), Fixtures.panelB()])

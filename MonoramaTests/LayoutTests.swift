@@ -18,6 +18,7 @@ final class LayoutTests: XCTestCase {
 
     // MARK: - L02
 
+    // Invariants: INV-06.
     func testL02UnavailableModeIsRejectedBeforeMutation() {
         let panelC = Fixtures.panelC()
         let displays = FakeDisplayService(displays: [panelC])
@@ -55,6 +56,7 @@ final class LayoutTests: XCTestCase {
 
     // MARK: - L03
 
+    // Invariants: INV-08.
     func testL03SupportedArrangementIsVerified() {
         let builtIn = Fixtures.builtIn()
         let panelA = Fixtures.panelA()
@@ -117,6 +119,7 @@ final class LayoutTests: XCTestCase {
         XCTAssertEqual(observedBuiltIn?.currentMode, Fixtures.builtIn60)
     }
 
+    // Invariants: INV-08.
     func testL03RefreshRateRepresentationGapIsTolerated() {
         // A 59.94 vs 60.0 report for the same mode family must verify.
         let displays = FakeDisplayService(displays: [Fixtures.panelA()])
@@ -142,6 +145,7 @@ final class LayoutTests: XCTestCase {
         XCTAssertTrue(report.succeeded, report.userMessage())
     }
 
+    // Invariants: INV-07, INV-08.
     func testL03MismatchedModeReachesRecoveryAndRestoresLayout() {
         let panelA = Fixtures.panelA()
         let displays = FakeDisplayService(displays: [panelA])
@@ -177,6 +181,7 @@ final class LayoutTests: XCTestCase {
         XCTAssertEqual(restored?.origin, Point(x: 1920, y: 0))
     }
 
+    // Invariants: INV-07, INV-08.
     func testL03MismatchedPositionReachesRecoveryAndRestoresLayout() {
         let displays = FakeDisplayService(displays: [Fixtures.panelA()])
         displays.afterApply = { snapshot, _ in
@@ -211,6 +216,7 @@ final class LayoutTests: XCTestCase {
         )
     }
 
+    // Invariants: INV-07, INV-08.
     func testL03MissingDisplayAfterApplyReachesRecovery() {
         let displays = FakeDisplayService(displays: [Fixtures.panelA()])
         displays.afterApply = { snapshot, _ in
@@ -291,27 +297,32 @@ final class LayoutTests: XCTestCase {
 /// DDC/CI capability-string parsing. Hardware behaviour is unverified; these
 /// tests pin the text grammar monitors use for VCP 0x60 values.
 final class DDCCapabilityParserTests: XCTestCase {
+    // Invariants: INV-06.
     func testExtractsInputCodesFromCapabilityString() {
         let text = "(prot(monitor)type(lcd)vcp(10 12 60(0f 11 12 1b) 6c 6e))"
         XCTAssertEqual(DDCCapabilityParser.inputCodes(from: text), [0x0F, 0x11, 0x12, 0x1B])
     }
 
+    // Invariants: INV-06.
     func testHandlesUppercaseAndHexPrefixes() {
         let text = "VCP(60(0x0F 0X11))"
         XCTAssertEqual(DDCCapabilityParser.inputCodes(from: text), [0x0F, 0x11])
     }
 
+    // Invariants: INV-06.
     func testIgnoresOtherCapabilityBlocks() {
         let text = "(prot(monitor)vcp(02 10(08 0a) 60(11 12)))"
         XCTAssertEqual(DDCCapabilityParser.inputCodes(from: text), [0x11, 0x12])
     }
 
+    // Invariants: INV-06.
     func testReturnsEmptyForMissingOrMalformedBlocks() {
         XCTAssertEqual(DDCCapabilityParser.inputCodes(from: "(prot(monitor)vcp(10 12))"), [])
         XCTAssertEqual(DDCCapabilityParser.inputCodes(from: "not a capability string"), [])
         XCTAssertEqual(DDCCapabilityParser.inputCodes(from: "vcp(60(zz))"), [])
     }
 
+    // Invariants: INV-06.
     func testDeduplicatesRepeatedCodes() {
         XCTAssertEqual(DDCCapabilityParser.inputCodes(from: "vcp(60(0f 0f 11))"), [0x0F, 0x11])
     }
@@ -321,6 +332,7 @@ final class DDCCapabilityParserTests: XCTestCase {
 /// present in the supported-mode list. This catches the HiDPI/scaled-mode
 /// omission that made built-in Retina profiles fail validation.
 final class DisplayModeInventoryTests: XCTestCase {
+    // Invariants: INV-06.
     func testCurrentModeAppearsInSupportedModes() {
         let snapshot = CoreGraphicsDisplayService().snapshot()
         for display in snapshot.displays {
@@ -334,6 +346,7 @@ final class DisplayModeInventoryTests: XCTestCase {
 }
 
 extension DisplayModeInventoryTests {
+    // Invariants: INV-06.
     /// Regression: the built-in Retina display's current scaled mode must pass
     /// validation. Without the HiDPI mode-list option, 2056×1329 at 2× was
     /// reported as unsupported even though the display was using it.
@@ -366,11 +379,13 @@ extension DisplayModeInventoryTests {
 
 /// DDC/CI reply framing, pinned to bytes captured from a working monitor.
 final class DDCReplyParserTests: XCTestCase {
+    // Invariants: INV-06.
     func testParsesInputSourceReply() {
         let reply: [UInt8] = [0x6E, 0x88, 0x02, 0x00, 0x60, 0x00, 0x00, 0x0E, 0x1B, 0x1B, 0xDA, 0x3A]
         XCTAssertEqual(DDCReplyParser.inputCode(from: reply), 0x1B)
     }
 
+    // Invariants: INV-06.
     func testRejectsOtherVCPsAndShortReplies() {
         let brightness: [UInt8] = [0x6E, 0x88, 0x02, 0x00, 0x10, 0x00, 0x00, 0x64, 0x00, 0x38, 0xF8, 0x3A]
         XCTAssertNil(DDCReplyParser.inputCode(from: brightness))
@@ -399,6 +414,7 @@ final class DDCHardwareTests: XCTestCase {
 }
 
 extension LayoutTests {
+    // Invariants: INV-06.
     func testRotationChangeIsRejectedByTheRealValidator() {
         let display = Fixtures.makeDisplay(
             liveID: 91,

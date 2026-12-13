@@ -9,6 +9,7 @@ import XCTest
 final class AppModelTests: XCTestCase {
     // MARK: - Capture
 
+    // Invariants: INV-09.
     func testCaptureWithoutDisplaysReportsFailureAndDoesNotOpenEditor() throws {
         let directory = try makeTemporaryDirectory()
         defer { removeTemporaryDirectory(directory) }
@@ -25,8 +26,30 @@ final class AppModelTests: XCTestCase {
         XCTAssertTrue(report.issues.contains { $0.step == .capture })
     }
 
+    // Invariants: INV-09.
+    func testCaptureBuildsDraftWithoutChangingLiveState() throws {
+        let directory = try makeTemporaryDirectory()
+        defer { removeTemporaryDirectory(directory) }
+
+        let store = FileProfileStore(fileURL: profileURL(in: directory))
+        let displays = FakeDisplayService(displays: [Fixtures.panelA()])
+        let inputs = FakeInputService()
+        let model = makeModel(store: store, displays: displays, inputs: inputs)
+
+        model.beginNewProfile()
+
+        let draft = try XCTUnwrap(model.editorProfile)
+        XCTAssertTrue(model.isEditorPresented)
+        XCTAssertEqual(draft.targets.count, 1)
+        XCTAssertTrue(displays.applyCalls.isEmpty)
+        XCTAssertTrue(displays.restoreCalls.isEmpty)
+        XCTAssertTrue(inputs.capabilityQueries.isEmpty)
+        XCTAssertTrue(inputs.writes.isEmpty)
+    }
+
     // MARK: - Save and relaunch
 
+    // Invariants: INV-11.
     func testSavedProfileIsLoadedAndSelectableAfterRelaunch() throws {
         let directory = try makeTemporaryDirectory()
         defer { removeTemporaryDirectory(directory) }
@@ -61,6 +84,7 @@ final class AppModelTests: XCTestCase {
 
     // MARK: - Editing
 
+    // Invariants: INV-09, INV-11.
     func testCancelEditingLeavesStoredProfilesUnchanged() throws {
         let directory = try makeTemporaryDirectory()
         defer { removeTemporaryDirectory(directory) }
@@ -88,6 +112,7 @@ final class AppModelTests: XCTestCase {
 
     // MARK: - Store failures
 
+    // Invariants: INV-11.
     func testCorruptStoreBlocksSavingUntilRepaired() throws {
         let directory = try makeTemporaryDirectory()
         defer { removeTemporaryDirectory(directory) }
@@ -115,6 +140,7 @@ final class AppModelTests: XCTestCase {
 
     // MARK: - Delete
 
+    // Invariants: INV-11.
     func testDeletingEditedProfileRemovesItAndClosesEditor() throws {
         let directory = try makeTemporaryDirectory()
         defer { removeTemporaryDirectory(directory) }
@@ -136,6 +162,7 @@ final class AppModelTests: XCTestCase {
 
     // MARK: - Duplicate
 
+    // Invariants: INV-11.
     func testDuplicateCreatesDistinctProfileAndPersistsIt() throws {
         let directory = try makeTemporaryDirectory()
         defer { removeTemporaryDirectory(directory) }
@@ -162,6 +189,7 @@ final class AppModelTests: XCTestCase {
 
     // MARK: - Busy activation
 
+    // Invariants: INV-05.
     func testSecondActivationIsIgnoredWhileFirstIsRunning() async throws {
         let directory = try makeTemporaryDirectory()
         defer { removeTemporaryDirectory(directory) }
@@ -270,6 +298,7 @@ private final class SlowDisplayService: DisplayServicing {
 }
 
 extension AppModelTests {
+    // Invariants: INV-06, INV-11.
     func testSaveRejectsAnInvalidDraftWithoutTouchingTheStore() throws {
         let directory = try makeTemporaryDirectory()
         defer { removeTemporaryDirectory(directory) }
@@ -294,6 +323,7 @@ extension AppModelTests {
         XCTAssertEqual(try store.loadProfiles(), [valid])
     }
 
+    // Invariants: INV-11.
     func testExportThenImportMergesProfiles() throws {
         let firstDirectory = try makeTemporaryDirectory()
         let secondDirectory = try makeTemporaryDirectory()
@@ -325,6 +355,7 @@ extension AppModelTests {
         XCTAssertEqual(secondModel.profiles.map(\.name), ["Exported"])
     }
 
+    // Invariants: INV-11.
     func testImportRejectsCorruptFileAndKeepsProfiles() throws {
         let directory = try makeTemporaryDirectory()
         defer { removeTemporaryDirectory(directory) }

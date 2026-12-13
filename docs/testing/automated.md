@@ -1,6 +1,6 @@
 # Automated test cases
 
-These are specifications for tests to write, not results. Run pure Swift and fake-backed integration tests in CI; run UI tests with fake adapters and isolated storage. No automated test should change a real layout or send a DDC/CI command. Add stable case IDs to test names or comments and record the project's test command in [milestone 01](../implementation/01-foundation.md) once it exists. The Invariants column links each case to [the definitions and invariants](../invariants.md); a tag is intent, not evidence that the assertion already exists.
+These are specifications for tests to write, not results. Run pure Swift and fake-backed integration tests in CI; run UI tests with fake adapters and isolated storage. No automated test should change a real layout or send a DDC/CI command. Add stable case IDs to test names or comments and record the project's test command in [milestone 01](../implementation/01-foundation.md) once it exists. The Invariants column links each case to [the definitions and invariants](../invariants.md); test sources carry the same `// Invariants:` tags. A tag is intent, not evidence that the assertion already exists.
 
 ## Fixtures
 
@@ -37,7 +37,7 @@ These are specifications for tests to write, not results. Run pure Swift and fak
 | M03 | INV-04 | Give identical model selectors different actions, then separately supply two matching profiles. | Ambiguous target assignment never sends a command to a guessed device. Competing profiles are surfaced to the policy layer; add a final activation assertion once priority is decided. |
 | M04 | INV-05 | Feed launch, wake, connect, and disconnect independently, then emit a burst with incomplete intermediate snapshots. | Each trigger evaluates a fresh settled inventory. Intermediate states do not apply profiles; one stable match triggers one activation. |
 | M06 | INV-04, INV-10 | Two displays report the same vendor/model/serial but have different input actions. | Matching reports ambiguity and no DDC write is sent. |
-| M05 | INV-05 | Emit expected disconnect/reconnect callbacks during application and rollback. In a separate run inject an unexpected external change and a manual request while busy. | No activation loop or concurrent writes. Genuine external change is reevaluated after settling. Manual requests do not race an in-flight transaction. |
+| M05 | INV-05 | Emit expected disconnect/reconnect callbacks during application and rollback. In a separate run inject an unexpected external change and a manual request while busy. | No activation loop or concurrent writes. Genuine external change is reevaluated after settling. Manual requests do not race an in-flight transaction, and a later activation is accepted once the first finishes. |
 
 ## Activation and recovery
 
@@ -49,7 +49,7 @@ These are specifications for tests to write, not results. Run pure Swift and fak
 | A04 | INV-07, INV-08 | Fail a second input action after the first changed, with prior values available and a layout mutation already made. | Forward execution stops, recoverable state is restored, and failure plus verified recovery is reported. No later forward actions execute. |
 | A05 | INV-07, INV-08 | Return a timeout after a write that may have applied, then make the target unreachable. | Do not retry blindly or claim success. Attempt independent recovery where safe; report partial or unverified recovery and tell the user how to restore manually. |
 | A06 | INV-06, INV-08 | A target is eligible for switching but its current input can't be read; in a separate run a write returns without verifiable confirmation. | Unreadable is distinct from known unsupported. Assert the write decision after policy is agreed; never guess a prior input. An unverifiable write cannot be presented as confirmed. |
-| A07 | INV-02, INV-03 | Every named target is connected along with an unrelated extra display. Activate manually, then evaluate automatically. | Manual activation applies the profile and leaves the extra display untouched. Automatic evaluation makes no changes. |
+| A07 | INV-02, INV-03 | Every named target is connected along with an unrelated extra display. Activate manually, then evaluate automatically. In a separate run, omit a named display and activate manually. | Manual activation applies the profile and leaves the extra display untouched. Automatic evaluation makes no changes. Missing a named display rejects manual activation before any write. |
 | A08 | INV-01, INV-06, INV-08 | Activate a profile that disables an external target. Repeat with a fake that leaves the display active, and with a target that also has an input action. | The disabled target reports inactive; verification fails if it stays active and rolls back. The input write is recorded before the layout apply. |
 | A09 | INV-01 | Activate a profile whose input action already matches the monitor's current input. | No input write is recorded, the activation succeeds, and the report notes that the input was already correct. |
 | A10 | INV-08 | Script a write that succeeds but whose read-back is wrong, then a write whose read-back cannot be performed. | A wrong read-back fails and rolls back. An unreadable read-back returns `.unconfirmed`, keeps the write, and surfaces a warning instead of claiming clean success. |
@@ -59,4 +59,4 @@ Add policy cases once open decisions are made: manual profile selection with a n
 
 ## Invariant coverage
 
-Every invariant has at least one tagged case. The tags identify intended coverage, not a claim that every assertion is implemented or that hardware behavior is verified.
+Every invariant has at least one tagged case for an allowed path and one for a forbidden or failure path. The tags identify intended coverage, not a claim that every assertion is implemented or that hardware behavior is verified.

@@ -207,6 +207,7 @@ final class DisplayLayoutPlannerTests: XCTestCase {
         XCTAssertTrue(layout.mirrorGroups.isEmpty)
     }
 
+    // Invariants: INV-06.
     func testSingletonMirrorGroupThrows() {
         let panelC = target(
             "Panel C",
@@ -231,6 +232,7 @@ final class DisplayLayoutPlannerTests: XCTestCase {
 
     // MARK: - Restore planning
 
+    // Invariants: INV-07.
     func testRestoreTrimsOfflineDisplaysAndDropsSingletonMirrorGroup() {
         let panelA = captured(
             10,
@@ -263,6 +265,7 @@ final class DisplayLayoutPlannerTests: XCTestCase {
         XCTAssertEqual(entry(30, in: layout)?.origin, Point(x: 1920, y: 0))
     }
 
+    // Invariants: INV-07.
     func testRestorePicksCapturedPrimaryAsMirrorSource() {
         let panelA = captured(
             10,

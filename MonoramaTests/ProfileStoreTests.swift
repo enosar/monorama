@@ -30,6 +30,7 @@ final class ProfileStoreTests: XCTestCase {
 
     // MARK: - F01
 
+    // Invariants: INV-10, INV-11.
     /// F01: every field round-trips, transient handles are not persisted, and a
     /// missing file loads as an empty list.
     func testF01ProfileRoundTripsEveryFieldWithoutTransientHandles() throws {
@@ -137,11 +138,13 @@ final class ProfileStoreTests: XCTestCase {
         XCTAssertFalse(json.contains("capturedAt"))
     }
 
+    // Invariants: INV-11.
     func testF01MissingStoreLoadsAsEmpty() throws {
         let store = makeStore(fileName: "does-not-exist.json")
         XCTAssertEqual(try store.loadProfiles(), [])
     }
 
+    // Invariants: INV-11.
     func testF01SavingReplacesTheWholeList() throws {
         let store = makeStore()
         let first = Fixtures.makeProfile(name: "First", targets: [
@@ -166,6 +169,7 @@ final class ProfileStoreTests: XCTestCase {
 
     // MARK: - F02
 
+    // Invariants: INV-11.
     /// F02: broken data is reported and never replaced.
     func testF02CorruptFileThrowsAndKeepsBytes() throws {
         let url = makeStoreURL()
@@ -181,6 +185,7 @@ final class ProfileStoreTests: XCTestCase {
         XCTAssertEqual(try Data(contentsOf: url), bytes, "Loading must not rewrite corrupt data")
     }
 
+    // Invariants: INV-11.
     func testF02NewerSchemaThrowsAndKeepsBytes() throws {
         let url = makeStoreURL()
         let bytes = Data(#"{"schemaVersion": 99, "profiles": []}"#.utf8)
@@ -196,6 +201,7 @@ final class ProfileStoreTests: XCTestCase {
         XCTAssertEqual(try Data(contentsOf: url), bytes)
     }
 
+    // Invariants: INV-11.
     func testF02FailedSaveLeavesPreviousFileIntact() throws {
         try XCTSkipIf(geteuid() == 0, "Permission-based write failures cannot be simulated as root")
 
@@ -247,17 +253,20 @@ final class ProfileStoreTests: XCTestCase {
         ])
     }
 
+    // Invariants: INV-06.
     func testF03ValidProfileHasNoIssues() {
         XCTAssertEqual(ProfileValidator.validate(validProfile()), [])
         XCTAssertTrue(ProfileValidator.isValid(validProfile()))
     }
 
+    // Invariants: INV-06.
     func testF03EmptyName() {
         var profile = validProfile()
         profile.name = "   \n"
         XCTAssertTrue(ProfileValidator.validate(profile).contains(.emptyName))
     }
 
+    // Invariants: INV-06.
     func testF03NoTargets() {
         let profile = Fixtures.makeProfile(name: "Empty", targets: [])
         let issues = ProfileValidator.validate(profile)
@@ -266,6 +275,7 @@ final class ProfileStoreTests: XCTestCase {
         XCTAssertFalse(ProfileValidator.isValid(profile))
     }
 
+    // Invariants: INV-06.
     func testF03DuplicateTargetIDs() {
         let id = Fixtures.uuid(0xAA)
         let profile = Fixtures.makeProfile(name: "Duplicate IDs", targets: [
@@ -285,6 +295,7 @@ final class ProfileStoreTests: XCTestCase {
         XCTAssertTrue(ProfileValidator.validate(profile).contains(.duplicateTargetIDs))
     }
 
+    // Invariants: INV-06.
     func testF03MultiplePrimaryDisplays() {
         let profile = Fixtures.makeProfile(name: "Two primaries", targets: [
             Fixtures.makeTarget(
@@ -301,6 +312,7 @@ final class ProfileStoreTests: XCTestCase {
         XCTAssertTrue(ProfileValidator.validate(profile).contains(.multiplePrimaryDisplays))
     }
 
+    // Invariants: INV-06.
     func testF03InvalidRotation() {
         let profile = Fixtures.makeProfile(name: "Bad rotation", targets: [
             Fixtures.makeTarget(
@@ -312,6 +324,7 @@ final class ProfileStoreTests: XCTestCase {
         XCTAssertTrue(ProfileValidator.validate(profile).contains(.invalidRotation(target: "Panel A", degrees: 45)))
     }
 
+    // Invariants: INV-06.
     func testF03PrimaryMayBeMirrored() {
         // A mirror set's source is the primary display; this is valid.
         let profile = Fixtures.makeProfile(name: "Primary mirrored", targets: [
@@ -329,6 +342,7 @@ final class ProfileStoreTests: XCTestCase {
         XCTAssertEqual(ProfileValidator.validate(profile), [])
     }
 
+    // Invariants: INV-06.
     func testF03LayoutWithoutPrimaryIsRejected() {
         let profile = Fixtures.makeProfile(name: "No primary", targets: [
             Fixtures.makeTarget(
@@ -340,6 +354,7 @@ final class ProfileStoreTests: XCTestCase {
         XCTAssertTrue(ProfileValidator.validate(profile).contains(.missingPrimary))
     }
 
+    // Invariants: INV-06.
     func testF03SingletonMirrorGroup() {
         let profile = Fixtures.makeProfile(name: "Lonely mirror", targets: [
             Fixtures.makeTarget(
@@ -357,6 +372,7 @@ final class ProfileStoreTests: XCTestCase {
         XCTAssertTrue(issues.contains(.singletonMirrorGroup(group: 5, target: "Panel C")))
     }
 
+    // Invariants: INV-06.
     func testF03MirrorGroupWithTwoMembersIsValid() {
         let profile = Fixtures.makeProfile(name: "Mirror pair", targets: [
             Fixtures.makeTarget(
@@ -378,6 +394,7 @@ final class ProfileStoreTests: XCTestCase {
         XCTAssertEqual(ProfileValidator.validate(profile), [])
     }
 
+    // Invariants: INV-10.
     func testF03DuplicateDeviceSelector() {
         let selector = Fixtures.deviceSelector(for: Fixtures.panelAIdentity)
         let profile = Fixtures.makeProfile(name: "Twice the same unit", targets: [
@@ -395,6 +412,7 @@ final class ProfileStoreTests: XCTestCase {
         XCTAssertTrue(ProfileValidator.validate(profile).contains(.duplicateDeviceSelector(display: "Panel A again")))
     }
 
+    // Invariants: INV-06.
     func testF03NoLayoutAtAll() {
         let profile = Fixtures.makeProfile(name: "Input only", targets: [
             Fixtures.makeTarget(
@@ -406,6 +424,7 @@ final class ProfileStoreTests: XCTestCase {
         XCTAssertTrue(ProfileValidator.validate(profile).contains(.noLayout))
     }
 
+    // Invariants: INV-06.
     func testF03DuplicateInputActionsForOneTarget() {
         let id = Fixtures.uuid(0xCC)
         let profile = Fixtures.makeProfile(name: "Two inputs", targets: [
@@ -426,6 +445,7 @@ final class ProfileStoreTests: XCTestCase {
         XCTAssertTrue(ProfileValidator.validate(profile).contains(.duplicateInputTarget(display: "Panel C")))
     }
 
+    // Invariants: INV-06, INV-11.
     /// F03: validation rejects the draft, so the saved profile is untouched.
     func testF03RejectedDraftDoesNotReplaceSavedProfile() throws {
         let store = makeStore()
@@ -445,6 +465,7 @@ final class ProfileStoreTests: XCTestCase {
         XCTAssertEqual(try store.loadProfiles(), [saved])
     }
 
+    // Invariants: INV-11.
     /// F02: an unreadable file is never replaced, even when a caller tries to save.
     func testF02SaveRefusesToReplaceCorruptFile() throws {
         let url = makeStoreURL()
@@ -459,6 +480,7 @@ final class ProfileStoreTests: XCTestCase {
         XCTAssertEqual(try Data(contentsOf: url), bytes)
     }
 
+    // Invariants: INV-11.
     /// F02: a newer schema is preserved rather than downgraded or overwritten.
     func testF02SaveRefusesToReplaceNewerSchema() throws {
         let url = makeStoreURL()
@@ -473,6 +495,7 @@ final class ProfileStoreTests: XCTestCase {
         XCTAssertEqual(try Data(contentsOf: url), bytes)
     }
 
+    // Invariants: INV-06.
     /// F03: a disabled built-in display cannot be saved.
     func testF03DisabledBuiltInIsRejected() {
         let profile = Fixtures.makeProfile(name: "Disable built-in", targets: [
@@ -485,6 +508,7 @@ final class ProfileStoreTests: XCTestCase {
         XCTAssertTrue(ProfileValidator.validate(profile).contains(.builtInCannotBeDisabled(target: "Built-in")))
     }
 
+    // Invariants: INV-06.
     /// F03: a disabled display cannot also be the primary or mirror.
     func testF03DisabledCannotBePrimaryOrMirror() {
         let profile = Fixtures.makeProfile(name: "Conflicted disabled", targets: [
@@ -499,6 +523,7 @@ final class ProfileStoreTests: XCTestCase {
         XCTAssertTrue(issues.contains(.disabledCannotMirror(target: "Panel A")))
     }
 
+    // Invariants: INV-06.
     /// F03: disabling an external display is valid when another display stays primary.
     func testF03DisabledExternalDisplayIsValidBesideAnActivePrimary() {
         let profile = Fixtures.makeProfile(name: "Disable Panel C", targets: [
@@ -557,6 +582,7 @@ extension ProfileStoreTests {
         return Fixtures.makeProfile(name: "Mirror probe", targets: [source, target])
     }
 
+    // Invariants: INV-06.
     func testMirrorSourceMustBeInTheSameGroup() {
         let sourceID = Fixtures.uuid(0xD1)
         let profile = mirrorProbe(sourceID: sourceID, sourceGroup: 1, targetGroup: 2)
@@ -566,6 +592,7 @@ extension ProfileStoreTests {
         })
     }
 
+    // Invariants: INV-06.
     func testValidMirrorSourceProducesNoIssue() {
         // Build the check against a real target ID rather than a placeholder.
         let source = Fixtures.makeTarget(

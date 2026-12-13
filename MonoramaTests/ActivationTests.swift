@@ -27,6 +27,7 @@ final class ActivationTests: XCTestCase {
 
     // MARK: - A01
 
+    // Invariants: INV-01.
     func testA01LayoutOnlyProfileAppliesWithZeroInputOperations() {
         let builtIn = Fixtures.builtIn()
         let panelC = Fixtures.panelC()
@@ -121,6 +122,7 @@ final class ActivationTests: XCTestCase {
         return (displays, inputs)
     }
 
+    // Invariants: INV-01.
     func testA02OnlyTargetedDisplayReceivesInputOperations() {
         let (displays, inputs) = makeMixedFakes()
         let report = coordinator(displays: displays, inputs: inputs, settings: inputSettings())
@@ -141,6 +143,7 @@ final class ActivationTests: XCTestCase {
         XCTAssertEqual(panelA?.currentMode, Fixtures.uhd60)
     }
 
+    // Invariants: INV-01.
     func testA02AutomaticActivationHasTheSameInputScoping() {
         let (displays, inputs) = makeMixedFakes()
         let report = coordinator(displays: displays, inputs: inputs, settings: inputSettings())
@@ -155,6 +158,7 @@ final class ActivationTests: XCTestCase {
 
     // MARK: - A03
 
+    // Invariants: INV-04, INV-06.
     func testA03KnownUnsupportedTargetBlocksBeforeLayoutMutation() {
         let displays = FakeDisplayService(displays: [Fixtures.panelA(), Fixtures.panelC()])
         let inputs = FakeInputService()
@@ -195,6 +199,7 @@ final class ActivationTests: XCTestCase {
         XCTAssertTrue(inputs.writes.isEmpty, "No display, bystander or replacement, may receive a write")
     }
 
+    // Invariants: INV-04.
     func testA03UnresolvedTargetNeverReceivesAWrite() {
         // Two interchangeable units with different input actions: the
         // coordinator must refuse rather than assign one arbitrarily.
@@ -229,6 +234,7 @@ final class ActivationTests: XCTestCase {
 
     // MARK: - A04
 
+    // Invariants: INV-07, INV-08.
     func testA04FailureAfterPartialMutationStopsAndRecovers() {
         let builtIn = Fixtures.builtIn()
         let panelA = Fixtures.panelA()
@@ -308,6 +314,7 @@ final class ActivationTests: XCTestCase {
 
     // MARK: - A05
 
+    // Invariants: INV-07, INV-08.
     func testA05UnverifiedWriteThenUnreachableTargetReportsManualRecovery() {
         let displays = FakeDisplayService(displays: [Fixtures.panelA()])
         let inputs = FakeInputService()
@@ -369,6 +376,7 @@ final class ActivationTests: XCTestCase {
         ])
     }
 
+    // Invariants: INV-06, INV-08.
     func testA06UnreadableInputBlocksBeforeMutationByDefault() {
         let displays = FakeDisplayService(displays: [Fixtures.panelA()])
         let inputs = FakeInputService()
@@ -395,6 +403,7 @@ final class ActivationTests: XCTestCase {
         XCTAssertTrue(displays.restoreCalls.isEmpty)
     }
 
+    // Invariants: INV-08.
     func testA06AllowWithoutRollbackProceedsWithAVisibleWarning() {
         let displays = FakeDisplayService(displays: [Fixtures.panelA()])
         let inputs = FakeInputService()
@@ -418,6 +427,7 @@ final class ActivationTests: XCTestCase {
         XCTAssertEqual(displays.applyCalls.count, 1)
     }
 
+    // Invariants: INV-07, INV-08.
     func testA06UnverifiedWriteWithUnreadablePriorNeverGuessesThePriorInput() {
         let displays = FakeDisplayService(displays: [Fixtures.panelA()])
         let inputs = FakeInputService()
@@ -443,6 +453,7 @@ final class ActivationTests: XCTestCase {
 
     // MARK: - Busy guard
 
+    // Invariants: INV-05.
     func testBusyGuardRejectsAReentrantActivation() {
         let displays = FakeDisplayService(displays: [Fixtures.panelA()])
         let inputs = FakeInputService()
@@ -475,6 +486,27 @@ final class ActivationTests: XCTestCase {
         XCTAssertFalse(coordinator.isBusy, "The guard must release after the first activation")
     }
 
+    // Invariants: INV-05.
+    func testSequentialActivationsAreAllowedAfterTheFirstCompletes() {
+        let displays = FakeDisplayService(displays: [Fixtures.panelA()])
+        let coordinator = coordinator(displays: displays, inputs: FakeInputService())
+        let profile = Fixtures.makeProfile(name: "Sequential", targets: [
+            Fixtures.makeTarget(
+                displayName: "Panel A",
+                selector: Fixtures.deviceSelector(for: Fixtures.panelAIdentity),
+                layout: Fixtures.makeLayout(isPrimary: true, mode: Fixtures.uhd60)
+            ),
+        ])
+
+        let first = coordinator.activate(profile: profile, trigger: .manual)
+        let second = coordinator.activate(profile: profile, trigger: .manual)
+
+        XCTAssertTrue(first.succeeded, first.userMessage())
+        XCTAssertTrue(second.succeeded, second.userMessage())
+        XCTAssertEqual(displays.applyCalls.count, 2)
+        XCTAssertFalse(coordinator.isBusy)
+    }
+
     // MARK: - Manual matching policy
 
     private func extraDisplayProfile() -> Profile {
@@ -487,6 +519,7 @@ final class ActivationTests: XCTestCase {
         ])
     }
 
+    // Invariants: INV-03.
     func testManualActivationToleratesExtraConnectedDisplays() {
         let displays = FakeDisplayService(displays: [Fixtures.builtIn(), Fixtures.panelC()])
         let report = coordinator(displays: displays, inputs: FakeInputService())
@@ -497,6 +530,35 @@ final class ActivationTests: XCTestCase {
         XCTAssertEqual(displays.restoreCalls.count, 0)
     }
 
+    // Invariants: INV-03.
+    func testManualActivationRejectsMissingNamedDisplayBeforeMutation() {
+        let displays = FakeDisplayService(displays: [Fixtures.builtIn()])
+        let inputs = FakeInputService()
+        let profile = Fixtures.makeProfile(name: "Missing panel", targets: [
+            Fixtures.makeTarget(
+                displayName: "Built-in",
+                selector: Fixtures.deviceSelector(for: Fixtures.builtInIdentity),
+                layout: Fixtures.makeLayout(isPrimary: true, mode: Fixtures.builtIn60)
+            ),
+            Fixtures.makeTarget(
+                displayName: "Panel A",
+                selector: Fixtures.deviceSelector(for: Fixtures.panelAIdentity),
+                layout: Fixtures.makeLayout(origin: Point(x: 1600, y: 0), mode: Fixtures.uhd60)
+            ),
+        ])
+
+        let report = coordinator(displays: displays, inputs: inputs)
+            .activate(profile: profile, trigger: .manual)
+
+        XCTAssertFalse(report.succeeded)
+        XCTAssertTrue(report.issues.contains { $0.step == .matching }, report.userMessage())
+        XCTAssertTrue(displays.applyCalls.isEmpty)
+        XCTAssertTrue(displays.restoreCalls.isEmpty)
+        XCTAssertTrue(inputs.reads.isEmpty)
+        XCTAssertTrue(inputs.writes.isEmpty)
+    }
+
+    // Invariants: INV-02.
     func testAutomaticActivationStillRequiresTheExactDisplaySet() {
         let displays = FakeDisplayService(displays: [Fixtures.builtIn(), Fixtures.panelC()])
         let report = coordinator(displays: displays, inputs: FakeInputService())
@@ -523,6 +585,7 @@ final class ActivationTests: XCTestCase {
         ])
     }
 
+    // Invariants: INV-08.
     func testDisabledTargetStopsDrivingTheDisplay() {
         let displays = FakeDisplayService(displays: [Fixtures.builtIn(), Fixtures.panelC()])
         let report = coordinator(displays: displays, inputs: FakeInputService())
@@ -533,6 +596,7 @@ final class ActivationTests: XCTestCase {
         XCTAssertEqual(displays.restoreCalls.count, 0)
     }
 
+    // Invariants: INV-08.
     func testDisabledVerificationFailsWhenTheDisplayStaysActive() {
         let displays = FakeDisplayService(displays: [Fixtures.builtIn(), Fixtures.panelC()])
         displays.afterApply = { snapshot, _ in
@@ -547,6 +611,7 @@ final class ActivationTests: XCTestCase {
         XCTAssertEqual(displays.restoreCalls.count, 1)
     }
 
+    // Invariants: INV-01.
     func testInputHandoffRunsBeforeDisablingTheDisplay() { let displays = FakeDisplayService(displays: [Fixtures.builtIn(), Fixtures.panelA()])
         let inputs = FakeInputService()
         inputs.currentInputs[Fixtures.panelAIdentity] = Fixtures.displayPort1
@@ -579,6 +644,7 @@ final class ActivationTests: XCTestCase {
         XCTAssertEqual(inputs.writes.count, 1)
     }
 
+    // Invariants: INV-01.
     func testInputAlreadyOnDesiredInputSkipsTheWrite() {
         let displays = FakeDisplayService(displays: [Fixtures.builtIn(), Fixtures.panelA()])
         let inputs = FakeInputService()
@@ -610,6 +676,7 @@ final class ActivationTests: XCTestCase {
 }
 
 extension ActivationTests {
+    // Invariants: INV-08.
     func testMirrorMemberVerificationIgnoresInheritedPositionAndMode() {
         let sourceID = Fixtures.uuid(0xE1)
         let source = Fixtures.makeTarget(
@@ -644,6 +711,7 @@ extension ActivationTests {
 }
 
 extension ActivationTests {
+    // Invariants: INV-08.
     /// Manual activation is the recovery path for a handed-off monitor, so an
     /// unreadable current input warns but still attempts the switch.
     func testManualUnreadableInputProceedsWithoutRollback() {
@@ -665,6 +733,7 @@ extension ActivationTests {
 }
 
 extension ActivationTests {
+    // Invariants: INV-01.
     func testWakesInputTargetsBeforeReadingTheirInput() {
         let displays = FakeDisplayService(displays: [Fixtures.panelA()])
         let inputs = FakeInputService()
@@ -680,6 +749,7 @@ extension ActivationTests {
 }
 
 extension ActivationTests {
+    // Invariants: INV-08.
     func testUnconfirmedWriteSucceedsWithAWarning() {
         let displays = FakeDisplayService(displays: [Fixtures.panelA()])
         let inputs = FakeInputService()
@@ -696,6 +766,7 @@ extension ActivationTests {
         XCTAssertTrue(displays.restoreCalls.isEmpty)
     }
 
+    // Invariants: INV-07, INV-08.
     func testWrongReadbackFailsAndRestores() {
         let displays = FakeDisplayService(displays: [Fixtures.panelA()])
         let inputs = FakeInputService()
@@ -714,6 +785,7 @@ extension ActivationTests {
 }
 
 extension ActivationTests {
+    // Invariants: INV-06.
     func testInvalidProfileIsRejectedBeforeAnyDisplayWrites() {
         let displays = FakeDisplayService(displays: [Fixtures.panelA()])
         let profile = Fixtures.makeProfile(name: " ", targets: [])

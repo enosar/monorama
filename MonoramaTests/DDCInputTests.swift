@@ -45,6 +45,7 @@ final class DDCInputTests: XCTestCase {
 
     private let inputReply: [UInt8] = [0x6E, 0x88, 0x02, 0x00, 0x60, 0x00, 0x00, 0x0E, 0x1B, 0x1B, 0xDA, 0x3A]
 
+    // Invariants: INV-06.
     func testReadsInputReplyWithoutHardware() throws {
         let transport = ScriptedTransport()
         transport.defaultReply = inputReply
@@ -53,6 +54,7 @@ final class DDCInputTests: XCTestCase {
         XCTAssertEqual(input.code, 0x1B)
     }
 
+    // Invariants: INV-06, INV-08.
     func testNoReplyIsUnreadableAndCapabilityIsUnverified() {
         let transport = ScriptedTransport()
         transport.defaultReply = [UInt8](repeating: 0, count: 12)
@@ -64,6 +66,7 @@ final class DDCInputTests: XCTestCase {
         XCTAssertThrowsError(try controller.readInput(for: Fixtures.panelA()))
     }
 
+    // Invariants: INV-06.
     func testUnsupportedTransportIsReportedAsUnsupported() {
         let controller = DDCInputController { _ in nil }
         let display = Fixtures.panelA()
@@ -78,6 +81,7 @@ final class DDCInputTests: XCTestCase {
         }
     }
 
+    // Invariants: INV-08.
     func testWriteWithoutReadbackIsUnconfirmedNotSuccess() throws {
         let transport = ScriptedTransport()
         transport.defaultReply = [UInt8](repeating: 0, count: 12)
@@ -88,6 +92,7 @@ final class DDCInputTests: XCTestCase {
         }
     }
 
+    // Invariants: INV-08.
     func testWriteWithWrongReadbackFails() {
         let transport = ScriptedTransport()
         // Reply reports HDMI 1 while the profile requests DisplayPort 1.
@@ -101,6 +106,7 @@ final class DDCInputTests: XCTestCase {
         }
     }
 
+    // Invariants: INV-06.
     func testCapabilityStringYieldsAdvertisedInputs() {
         let transport = ScriptedTransport()
         transport.defaultReply = Array("(prot(monitor)vcp(60(0f 11 1b)))".utf8)
@@ -108,12 +114,14 @@ final class DDCInputTests: XCTestCase {
         XCTAssertEqual(inputs?.map(\.code), [0x0F, 0x11, 0x1B])
     }
 
+    // Invariants: INV-06.
     func testGarbageCapabilityStringReturnsNoList() {
         let transport = ScriptedTransport()
         transport.defaultReply = Array("not a capability string".utf8)
         XCTAssertNil(controller(transport).supportedInputs(for: Fixtures.panelA()))
     }
 
+    // Invariants: INV-06.
     func testMalformedInputReplyIsUnreadable() {
         let transport = ScriptedTransport()
         transport.defaultReply = [0x6E, 0x88, 0x02, 0x00, 0x10, 0x00, 0x00, 0x64, 0x00, 0x38, 0xF8, 0x3A]

@@ -2,6 +2,7 @@
 import XCTest
 
 final class SmokeTests: XCTestCase {
+    // Invariants: INV-06.
     func testProfileValidationRejectsEmptyName() {
         let profile = Profile(
             name: "  ",

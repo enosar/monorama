@@ -32,6 +32,7 @@ final class MatchingTests: XCTestCase {
 
     // MARK: - M01
 
+    // Invariants: INV-02.
     func testM01ExactSetMatchIsOrderIndependent() throws {
         let fixture = twoPanelDeviceProfile()
         let panelA = Fixtures.panelA(liveID: 10)
@@ -48,6 +49,7 @@ final class MatchingTests: XCTestCase {
         XCTAssertEqual(reversePlan.assignments, forwardPlan.assignments)
     }
 
+    // Invariants: INV-02.
     func testM01ExtraDisplayPreventsMatch() {
         let fixture = twoPanelDeviceProfile()
         let snapshot = snapshot([Fixtures.panelA(), Fixtures.panelB(), Fixtures.panelC()])
@@ -57,6 +59,7 @@ final class MatchingTests: XCTestCase {
         XCTAssertTrue(reason.contains("more displays"), reason)
     }
 
+    // Invariants: INV-02.
     func testM01MissingDisplayPreventsMatch() {
         let fixture = twoPanelDeviceProfile()
         guard case let .noMatch(reason) = matcher.evaluate(profile: fixture.profile, snapshot: snapshot([Fixtures.panelA()])) else {
@@ -65,6 +68,7 @@ final class MatchingTests: XCTestCase {
         XCTAssertTrue(reason.contains("missing"), reason)
     }
 
+    // Invariants: INV-02.
     func testM01MissingRequiredBuiltInDisplayPreventsMatch() {
         let profile = Fixtures.makeProfile(name: "Built-in and panel", targets: [
             Fixtures.makeTarget(
@@ -83,6 +87,7 @@ final class MatchingTests: XCTestCase {
         }
     }
 
+    // Invariants: INV-02.
     func testM01ExtraDisplaySendsNoLayoutOrInputCommands() {
         let fixture = twoPanelDeviceProfile()
         let displays = FakeDisplayService(displays: [
@@ -108,6 +113,7 @@ final class MatchingTests: XCTestCase {
 
     // MARK: - M02
 
+    // Invariants: INV-10.
     func testM02ModelSelectorAcceptsSameModelReplacement() throws {
         let profile = Fixtures.makeProfile(name: "Model selector", targets: [
             Fixtures.makeTarget(
@@ -121,6 +127,7 @@ final class MatchingTests: XCTestCase {
         XCTAssertEqual(plan.assignments.values.first, UInt32(20))
     }
 
+    // Invariants: INV-10.
     func testM02DeviceSelectorRejectsSameModelReplacement() {
         let profile = Fixtures.makeProfile(name: "Device selector", targets: [
             Fixtures.makeTarget(
@@ -134,6 +141,7 @@ final class MatchingTests: XCTestCase {
         }
     }
 
+    // Invariants: INV-02, INV-10.
     func testM02OneUnitCannotFillTwoModelSlots() {
         let profile = Fixtures.makeProfile(name: "Two units", targets: [
             Fixtures.makeTarget(
@@ -152,6 +160,7 @@ final class MatchingTests: XCTestCase {
         }
     }
 
+    // Invariants: INV-10.
     func testM02ChangedLiveHandlesDoNotBreakIdentityMatching() throws {
         let fixture = twoPanelDeviceProfile()
         let plan = try matchedPlan(matcher.evaluate(
@@ -165,6 +174,7 @@ final class MatchingTests: XCTestCase {
         XCTAssertEqual(plan.assignments[fixture.targetB], 202)
     }
 
+    // Invariants: INV-10.
     func testM02IdentityWithoutSerialDoesNotOfferADeviceSelector() {
         let anonymous = Fixtures.makeDisplay(
             liveID: 77,
@@ -175,6 +185,7 @@ final class MatchingTests: XCTestCase {
         XCTAssertFalse(anonymous.identity.hasReliableDeviceIdentity)
     }
 
+    // Invariants: INV-10.
     func testM02SerialZeroNeverSatisfiesADeviceSelector() {
         // M02: a missing reliable identity must not satisfy a device selector.
         let anonymous = Fixtures.makeDisplay(
@@ -202,6 +213,7 @@ final class MatchingTests: XCTestCase {
         }
     }
 
+    // Invariants: INV-10.
     func testM02PreferredSelectorDoesNotUseTransientIdentity() {
         let anonymous = Fixtures.makeDisplay(
             liveID: 88,
@@ -236,6 +248,7 @@ final class MatchingTests: XCTestCase {
         ])
     }
 
+    // Invariants: INV-04.
     func testM03DifferentInputActionsOnInterchangeableTargetsAreAmbiguous() {
         let profile = interchangeableProfile(inputs: [Fixtures.hdmi1, Fixtures.hdmi2])
         guard case let .ambiguous(reason) = matcher.evaluate(
@@ -247,6 +260,7 @@ final class MatchingTests: XCTestCase {
         XCTAssertTrue(reason.contains("interchangeable"), reason)
     }
 
+    // Invariants: INV-04.
     func testM03IdenticalPayloadsAreNotAmbiguous() throws {
         let identical = interchangeableProfile(inputs: [nil, nil])
         var second = identical
@@ -274,6 +288,7 @@ final class MatchingTests: XCTestCase {
         }
     }
 
+    // Invariants: INV-04.
     func testM03AmbiguousAssignmentNeverSendsCommands() {
         let profile = interchangeableProfile(inputs: [Fixtures.hdmi1, Fixtures.hdmi2])
         let displays = FakeDisplayService(displays: [Fixtures.panelA(), Fixtures.panelB()])
@@ -341,6 +356,7 @@ final class MatchingTests: XCTestCase {
 }
 
 extension MatchingTests {
+    // Invariants: INV-04, INV-10.
     func testDuplicateIdentitiesWithDifferentActionsAreAmbiguous() throws {
         let identity = Fixtures.identity(vendor: Fixtures.externalVendor, model: Fixtures.externalModel, serial: 77)
         let first = Fixtures.makeDisplay(liveID: 51, identity: identity)
