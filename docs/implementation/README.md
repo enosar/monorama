@@ -8,7 +8,7 @@ Read [product requirements](../requirements.md) first. These are work packages, 
 | 02 | [macOS display adapter](02-display-layout.md) | Agreed interfaces from 01 | Inventory, event source, layout capture, validation, and application |
 | 03 | [Input-control adapter](03-monitor-input.md) | Agreed interfaces from 01; uses display identity from 02 | Scoped input reads and writes, typed outcomes, hardware evidence |
 | 04 | [Matching and activation](04-activation.md) | 01; use fakes while 02–03 mature | Exact matcher, serialized activation and recovery, event handling |
-| 05 | [Menu bar, editor, and release](05-app-and-release.md) | 01 for shell/editor work; 02–04 for integration | End-to-end app, test evidence, GitHub release checklist |
+| 05 | [Menu bar, editor, and build evidence](05-app-and-release.md) | 01 for shell/editor work; 02–04 for integration | End-to-end app and test evidence |
 
 Start display and input feasibility checks early. Work on pure Swift logic and fake-backed UI need not wait for physical hardware. Do not enable real automatic input writes before validating the activation and recovery path on hardware. Only the Mac under test runs Monorama.
 

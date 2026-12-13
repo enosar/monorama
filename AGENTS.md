@@ -2,10 +2,11 @@
 
 ## Scope and behavior
 
-- Start with the [docs index](docs/README.md). Read the [requirements](docs/requirements.md) and follow the [roadmap's milestone order and prerequisites](docs/implementation/README.md).
+- Start with the [docs index](docs/README.md). Read the [requirements](docs/requirements.md), the [definitions and invariants](docs/invariants.md), and follow the [roadmap's milestone order and prerequisites](docs/implementation/README.md).
+- Treat the invariants as hard constraints. If a platform cannot satisfy one, narrow the supported behavior instead of weakening the invariant.
 - Follow confirmed requirements. Don't treat draft proposals or open questions as decisions.
 - Keep diffs small and focused. Ask the maintainer before changing product scope or hardware support.
-- Keep macOS display layout separate from physical input switching. Only explicit input actions may query or write monitor inputs over DDC/CI.
+- Keep macOS display layout distinct from physical input switching. Only explicit input actions may write monitor inputs over DDC/CI; input reads are allowed during capture and explicit actions.
 - Don't assume hardware behaves the same across systems. A workaround for one monitor, dock, cable, or macOS version may not apply elsewhere; keep quirks isolated and documented.
 - Expect APIs and behavior to change between macOS releases too. Keep OS-dependent code isolated, and verify each macOS version you claim to support, including releases after macOS 27.2.
 - Add or update tests and affected docs when behavior changes; use the [automated test cases](docs/testing/automated.md) as a guide.

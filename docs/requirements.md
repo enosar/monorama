@@ -4,7 +4,7 @@
 
 ## Purpose
 
-A native Swift macOS menu bar utility for saving, editing, and applying named display profiles. It can apply a profile automatically when macOS detects a matching set of displays, or manually from the menu bar. Profiles can also switch physical inputs on supported external monitors over DDC/CI. Changing a physical input and changing the macOS display layout are separate operations.
+A native Swift macOS menu bar utility for saving, editing, and applying named display profiles. It can apply a profile automatically when macOS detects a matching set of displays, or manually from the menu bar. Profiles can also switch physical inputs on supported external monitors over DDC/CI. Changing a physical input and changing the macOS display layout are distinct operations that a profile can apply together as one activation.
 
 ## First-release scope
 
@@ -39,7 +39,7 @@ Run one activation at a time. Do not treat display changes caused by applying or
 
 ## Monitor input switching and failure handling
 
-Read a monitor's current input only when preparing to apply an explicit input action for that monitor. Do not query inputs during layout capture, display-set matching, or layout-only activation. If the current input already matches the requested one, do not send a command; report that it was already correct. When the monitor reports a DDC/CI capability string, offer the inputs it advertises instead of only the common presets. Monitors without input-switching support can participate in any layout and do not cause errors unless an input action explicitly targets them.
+The app may read a monitor's current input during capture or when preparing to apply an explicit input action for that monitor. It must not write input state unless an explicit input action targets that monitor; matching and layout-only activation never write inputs. If the current input already matches the requested one, do not send a command; report that it was already correct. When the monitor reports a DDC/CI capability string, offer the inputs it advertises instead of only the common presets. Monitors without input-switching support can participate in any layout and do not cause errors unless an input action explicitly targets them.
 
 Validate target identity and known capabilities before making changes. Capture the prior macOS layout and, for each explicit input action, read the target monitor's current input where possible for rollback. Distinguish a monitor that does not support input switching from one whose current input cannot be read; a read failure alone does not establish whether switching is supported. Apply the layout and input actions as one user-visible operation; choose the order based on hardware validation, since switching an input may remove the command path or change the available layout. Verify outcomes where observable and do not present an unverified input change as confirmed.
 
@@ -49,7 +49,7 @@ If any requested change fails, stop applying the profile and attempt to restore 
 
 - Native macOS app written in Swift, with the menu bar as its primary interface.
 - **Other machines:** Monorama was originally written for switching between a MacBook and a Linux machine on the same displays.
-- Publish on GitHub and distribute as a direct download. Mac App Store distribution is not required for v1.
+- Publish source on GitHub. Distribution beyond building from source is undecided; no direct-download package is promised.
 - Minimum macOS version is 27.2. CPU architecture support and the signing and notarization approach are not yet decided. Monitor input support must be validated by monitor and connection path before being advertised.
 
 ## Acceptance criteria
@@ -62,7 +62,7 @@ If any requested change fails, stop applying the profile and attempt to restore 
 | Automatic activation | Launch, wake, connect, and disconnect each trigger evaluation. With a single exact match, the app applies the profile; with an extra or missing display and no other matching profile, the app makes no changes. |
 | Manual activation | With every named target connected plus an unrelated extra display, manual activation applies the profile and leaves the extra display untouched. Automatic activation for the same setup makes no changes. |
 | Selectors | Replacing a monitor with another of the same model does not satisfy its device selector but does satisfy its model selector. A set requiring two units of a model does not match one. The app does not send a command to a guessed target when assignments are ambiguous. |
-| Input actions | On a verified DDC/CI setup, a manual activation and an automatic activation can each switch the requested input and apply the desired macOS layout. In a mixed setup, only monitors targeted by explicit input actions receive input queries or commands. Layout capture, matching, and layout-only activation never query monitor inputs and work with DDC/CI unavailable. |
+| Input actions | On a verified DDC/CI setup, a manual activation and an automatic activation can each switch the requested input and apply the desired macOS layout. In a mixed setup, only monitors targeted by explicit input actions receive input writes. Capture may read inputs; matching and layout-only activation never write inputs and work with DDC/CI unavailable. |
 | Recovery | Simulate an input failure after an earlier change. The app stops, attempts to restore both layout and changed inputs, and reports the result. If the original input is unreachable, the app reports incomplete or unverified recovery and provides a manual step. |
 | Event handling | When an input switch causes a display to disappear, or rollback causes it to reappear, those events do not start another automatic activation. |
 

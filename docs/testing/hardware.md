@@ -1,4 +1,4 @@
-# Hardware validation and release checks
+# Hardware validation and build checks
 
 These checks need a real Mac, monitors, and connection paths. A pass on one path or architecture does not establish support for another. Use a generic setup description and never record unit serial numbers, personal device names, or local script paths.
 
@@ -6,7 +6,7 @@ These checks need a real Mac, monitors, and connection paths. A pass on one path
 
 - Only the Mac under test runs Monorama. An alternate input may be fed by another machine (for example a Linux box); it must not run a second copy of the utility.
 - Keep a usable display and access to the monitor's physical input controls. Note the starting arrangement and inputs before any writes. Start with manual activation and a read-only inventory check; only enable automatic input actions after manual switching and recovery are understood.
-- Record app build, macOS version, CPU architecture, manufacturer/model, and connection path (direct connection, dock, adapter, or cable type). Rerun per path the release claims to support. Capture a sanitized event trace for identity, input operations, verification, and recovery tests where available.
+- Record app build, macOS version, CPU architecture, manufacturer/model, and connection path (direct connection, dock, adapter, or cable type). Rerun per path the project claims to support. Capture a sanitized event trace for identity, input operations, verification, and recovery tests where available.
 - Keep **pass**, **fail**, **blocked**, and **not run** separate. For capabilities, distinguish **verified**, **unsupported on this path**, and **unverified**. Restore the original arrangement and inputs after each case before starting the next.
 
 ## Hardware cases
@@ -27,11 +27,11 @@ These checks need a real Mac, monitors, and connection paths. A pass on one path
 | H12 | Mirror source/secondary round-trip with a real mirror pair. Record origins, primary reports, and mirror relationships before and after reapply. | The chosen source survives, the secondary follows it, and verification does not misfire on the shared origin. |
 
 
-## Release checks
+## Build checks
 
-1. Verify that the release artifact launches from a fresh download on each supported macOS/architecture combination using the documented signing, notarization, and install flow.
-2. From that artifact, open the menu bar, capture/edit/save a profile, quit and reopen, apply manually, and validate one automatic layout trigger. Run input cases separately on paths advertised as supported.
-3. Verify that release notes distinguish layout from input support, document recovery and known limitations, and state the tested hardware and support boundaries.
+1. Verify that the app builds and launches from a clean checkout on each supported macOS/architecture combination using the documented build and signing flow.
+2. From that build, open the menu bar, capture/edit/save a profile, quit and reopen, apply manually, and validate one automatic layout trigger. Run input cases separately on paths advertised as supported.
+3. Verify that support notes distinguish layout from input support, document recovery and known limitations, and state the tested hardware and support boundaries.
 
 ## Result template
 
