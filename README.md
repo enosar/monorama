@@ -76,6 +76,19 @@ make format-check
 
 Monorama saves profiles at `~/Library/Application Support/Monorama/profiles.json`. Use the ⋯ menu in the Profiles window to import or export them. Imports merge; a corrupt or invalid file is rejected and leaves the current library alone.
 
+## CLI
+
+The scheme also builds a `monorama` executable in Xcode's build products directory. Copy it somewhere on your `PATH`, keep the Monorama app running, and use it from a terminal or Stream Deck:
+
+```sh
+monorama list
+monorama list --json
+monorama activate "Desk"
+monorama activate --id 4B1D6C2E-8F3A-4A9A-9A5F-7C6A2F3E1D40
+```
+
+The CLI only sends requests to the running app over a user-only socket. The app remains responsible for applying layouts and changing monitor inputs. `monorama` exits 0 on success, 1 when activation fails, 2 for usage errors, 3 when the app is not running, and 4 for communication errors.
+
 ## Known limitations
 
 - I haven't verified display layouts or input switching on most hardware.

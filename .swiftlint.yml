@@ -1,6 +1,8 @@
 included:
   - Monorama
   - MonoramaTests
+  - Shared
+  - CLI
 
 excluded:
   - Monorama.xcodeproj

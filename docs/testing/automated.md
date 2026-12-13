@@ -18,6 +18,7 @@ These are specifications for tests to write, not results. Run pure Swift and fak
 | F04 | INV-06 | Parse DDC/CI capability strings containing `vcp(60(...))`, other VCP blocks, mixed case, `0x` prefixes, malformed tokens, and repeated codes. | Only the advertised input codes are returned, de-duplicated and in order; malformed or absent blocks return an empty list. |
 | F05 | INV-11 | Export profiles to a JSON archive, import them into an empty store, then import a corrupt, newer-schema, invalid, or duplicate-ID archive. | Valid archives round-trip and merge without overwriting existing IDs. Invalid archives set a visible error and leave the current library untouched. |
 | F06 | INV-05, INV-09, INV-11 | Drive `AppModel` with a temp store: capture, save, relaunch, cancel, delete, duplicate, corrupt-load retry, and a second activation while busy. | Stored profiles survive relaunch; cancel leaves saved data unchanged; corrupt loads block saving; a busy second activation is ignored. |
+| F07 | INV-03, INV-06, INV-11 | Send control requests to list profiles, activate one by name, and activate an unknown name. | List returns stored profiles; activation runs through the app coordinator; an unknown name fails without activation. |
 
 ## Layout and UI
 

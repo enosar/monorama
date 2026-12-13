@@ -9,6 +9,7 @@ A native Swift macOS menu bar utility for saving, editing, and applying named di
 ## First-release scope
 
 - Menu bar access to manual profile activation and profile management.
+- A `monorama` command-line utility that sends list and activation requests to the running app over a user-only local channel.
 - Capture the current macOS arrangement, edit it visually, and save named profiles locally across app restarts.
 - Apply profiles automatically on app launch, system wake, and display connect or disconnect events.
 - Include optional physical input changes in both manual and automatic activations. On failure, attempt to restore the prior state and notify the user.

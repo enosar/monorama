@@ -12,16 +12,21 @@
 		04085231C72BFF17DA7B6232 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 187CFC46F482B8431EB51B4D /* AppModel.swift */; };
 		0F9F045B52A3FCF325F6C7B2 /* MenuBarContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E4A36758F908464F95C298C /* MenuBarContentView.swift */; };
 		1192E6D36DA75D91D4FADD17 /* DisplayLayoutPlanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6795138535F22D969A5F3C35 /* DisplayLayoutPlanner.swift */; };
+		15CA2BD35D68AE2C3762CF63 /* ControlServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 293E025D1F868331B154ED15 /* ControlServer.swift */; };
 		17A07932E5A6D933012FA510 /* ActivationCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A9ED4137D5E627CC900CFE9 /* ActivationCoordinator.swift */; };
 		1E6D28D1E8A6FBE8EA5DADF2 /* TopologyGateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CA8DFFF7266E71DDDCD309A /* TopologyGateTests.swift */; };
 		1EA9DE6A15185239E418A7A5 /* Activation.swift in Sources */ = {isa = PBXBuildFile; fileRef = E847FAC3FCF45C514C0FF2F1 /* Activation.swift */; };
+		207772148D10CD1EE6D1A6D5 /* ControlTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 985FD7BA6B16DB0A1C19841B /* ControlTests.swift */; };
 		22483DD5B8A5DF34CE886E59 /* MonoramaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03AB61FFB3DE7D76C6F2BE52 /* MonoramaApp.swift */; };
 		2468AAEB3F09EB55B459201C /* ProfileStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB3E9F11C23AEECE2B560A42 /* ProfileStore.swift */; };
 		26C9312458617151F2CEFC60 /* SmokeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EBD0CEA03E2F426D5F6B978 /* SmokeTests.swift */; };
+		2764702EC365702C97242717 /* ControlProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F0D8E450BC8F005E7B4B540 /* ControlProtocol.swift */; };
 		2E80E144E88BEC69C75A5F0F /* ActivationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68148CBB57F8262397F46B6E /* ActivationTests.swift */; };
 		31014C0B94917244D223932B /* DisplayCanvasView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEF8F0E2C3A0BD415BAF9B37 /* DisplayCanvasView.swift */; };
 		367E2F89F661BAB348F1E3E7 /* ProfileManagerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F884D64BC8F936CE9266D608 /* ProfileManagerView.swift */; };
+		41615A37908B8B7CD9867F53 /* ControlClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = AEA66CF377EAC778E4DE3FD1 /* ControlClient.swift */; };
 		4A3FD82F2A07CAF9E84EA789 /* DDCInputController.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC7820495CCD30DA6AB7E5E6 /* DDCInputController.swift */; };
+		4C4463A5942B6BCF7163B833 /* ControlService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6D7EFF9123953F4DA068C6B /* ControlService.swift */; };
 		5C0F0570C261A620A034B849 /* ReportBanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F2A23B49650AFD3A97404FE /* ReportBanner.swift */; };
 		5F1144CACCC13413D212022F /* Geometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7893F4874EC3B2CDC506FED /* Geometry.swift */; };
 		6B171CA780B05857F02FAEC8 /* CoreGraphicsDisplayService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B1BA4A5D60F44C17A5D51B1 /* CoreGraphicsDisplayService.swift */; };
@@ -35,14 +40,17 @@
 		A21C074BF248C519F885CBE0 /* TopologyTriggerGate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1E3484CBACA3A00FA00FB80 /* TopologyTriggerGate.swift */; };
 		A2DC838C4DB5A0FACEF89BD7 /* LayoutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAFAD91EF8075684CEFCB224 /* LayoutTests.swift */; };
 		A5878F25D4DC39D18915D817 /* NullInputService.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE789A89F9E3618B0CBB2A9A /* NullInputService.swift */; };
+		A65854AEA0F81FF5F4609E76 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E082D8C021F42CED048B114 /* main.swift */; };
 		B597C4914BFE09499801E4E3 /* ProfileStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 320F6F3D22E62C61646244F8 /* ProfileStoreTests.swift */; };
 		BB2A54931991BC021D0FD4FA /* LayoutPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9076EF7B18B5A33089280F45 /* LayoutPlan.swift */; };
 		D122A567B6507D7B306CDF48 /* Profile.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD4AE0D52CC17CE63CD6C910 /* Profile.swift */; };
 		D246262BA06D8484E0456585 /* Services.swift in Sources */ = {isa = PBXBuildFile; fileRef = 287D205130051D588ACAC2C4 /* Services.swift */; };
+		D82AC3B270502159D92EC50A /* ControlClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = AEA66CF377EAC778E4DE3FD1 /* ControlClient.swift */; };
 		D9DB92C3D28377AE68512DE6 /* ProfileArchiveTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55756170D58172D29E3E4AD3 /* ProfileArchiveTests.swift */; };
 		DDAF1D35069F065CDAAE8311 /* AppModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 850D5CFC3C4CC7596A6F2520 /* AppModelTests.swift */; };
 		DE7851CC39663AF259FAD6F6 /* ProfileValidation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 861798BB1359083C8CC6E6BF /* ProfileValidation.swift */; };
 		E0BE9D8042C29544CC40742B /* DisplaySnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75257DFE83593160D9306AB4 /* DisplaySnapshot.swift */; };
+		F0AC23DFD9555CEC002D37AB /* ControlProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F0D8E450BC8F005E7B4B540 /* ControlProtocol.swift */; };
 		F7623C8F4FE78D1F47D3C7A9 /* DisplayModeSpec.swift in Sources */ = {isa = PBXBuildFile; fileRef = 089A966BA4950CD7EA03E996 /* DisplayModeSpec.swift */; };
 		F781B2BABBCA932AB73B33AA /* TargetDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAE138D21A8458708EED3D66 /* TargetDetailView.swift */; };
 		F963984C778F953FBD6FC03F /* MonitorInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DCEF44D22BD780399735F4C /* MonitorInput.swift */; };
@@ -67,9 +75,11 @@
 		187CFC46F482B8431EB51B4D /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
 		1C341AC345FC0E8FD9BAE164 /* Matching.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Matching.swift; sourceTree = "<group>"; };
 		287D205130051D588ACAC2C4 /* Services.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services.swift; sourceTree = "<group>"; };
+		293E025D1F868331B154ED15 /* ControlServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlServer.swift; sourceTree = "<group>"; };
 		2A9ED4137D5E627CC900CFE9 /* ActivationCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivationCoordinator.swift; sourceTree = "<group>"; };
 		320F6F3D22E62C61646244F8 /* ProfileStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileStoreTests.swift; sourceTree = "<group>"; };
 		3645F723652D40CB5A9DC2A0 /* Monorama.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Monorama.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3F0D8E450BC8F005E7B4B540 /* ControlProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlProtocol.swift; sourceTree = "<group>"; };
 		46F063518B836B38274A3497 /* ProfileEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileEditorView.swift; sourceTree = "<group>"; };
 		55756170D58172D29E3E4AD3 /* ProfileArchiveTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileArchiveTests.swift; sourceTree = "<group>"; };
 		6795138535F22D969A5F3C35 /* DisplayLayoutPlanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplayLayoutPlanner.swift; sourceTree = "<group>"; };
@@ -77,24 +87,29 @@
 		6EBD0CEA03E2F426D5F6B978 /* SmokeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmokeTests.swift; sourceTree = "<group>"; };
 		75257DFE83593160D9306AB4 /* DisplaySnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplaySnapshot.swift; sourceTree = "<group>"; };
 		7B1BA4A5D60F44C17A5D51B1 /* CoreGraphicsDisplayService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreGraphicsDisplayService.swift; sourceTree = "<group>"; };
+		7C170041A762C98AE62C8CA8 /* MonoramaCLI */ = {isa = PBXFileReference; includeInIndex = 0; path = MonoramaCLI; sourceTree = BUILT_PRODUCTS_DIR; };
 		7CA8DFFF7266E71DDDCD309A /* TopologyGateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopologyGateTests.swift; sourceTree = "<group>"; };
 		850D5CFC3C4CC7596A6F2520 /* AppModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModelTests.swift; sourceTree = "<group>"; };
 		861798BB1359083C8CC6E6BF /* ProfileValidation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileValidation.swift; sourceTree = "<group>"; };
 		862758AD353D40C215B2096C /* DisplayIdentity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplayIdentity.swift; sourceTree = "<group>"; };
 		9076EF7B18B5A33089280F45 /* LayoutPlan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LayoutPlan.swift; sourceTree = "<group>"; };
 		939908A4F42F89CB672E4FFE /* MatchingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatchingTests.swift; sourceTree = "<group>"; };
+		985FD7BA6B16DB0A1C19841B /* ControlTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlTests.swift; sourceTree = "<group>"; };
 		9DCEF44D22BD780399735F4C /* MonitorInput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonitorInput.swift; sourceTree = "<group>"; };
+		9E082D8C021F42CED048B114 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
 		9F2A23B49650AFD3A97404FE /* ReportBanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportBanner.swift; sourceTree = "<group>"; };
 		A1E3484CBACA3A00FA00FB80 /* TopologyTriggerGate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopologyTriggerGate.swift; sourceTree = "<group>"; };
 		A7893F4874EC3B2CDC506FED /* Geometry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Geometry.swift; sourceTree = "<group>"; };
 		A8CEE8B5914DC7321C8E3A94 /* ProfileArchive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileArchive.swift; sourceTree = "<group>"; };
 		AAFAD91EF8075684CEFCB224 /* LayoutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LayoutTests.swift; sourceTree = "<group>"; };
+		AEA66CF377EAC778E4DE3FD1 /* ControlClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlClient.swift; sourceTree = "<group>"; };
 		BD4AE0D52CC17CE63CD6C910 /* Profile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Profile.swift; sourceTree = "<group>"; };
 		BEAFB6BE9AE21AA1AD84028F /* TopologyMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopologyMonitor.swift; sourceTree = "<group>"; };
 		CB3E9F11C23AEECE2B560A42 /* ProfileStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileStore.swift; sourceTree = "<group>"; };
 		CC7820495CCD30DA6AB7E5E6 /* DDCInputController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDCInputController.swift; sourceTree = "<group>"; };
 		D044950C6130E2EAD27EBF34 /* NullDisplayService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NullDisplayService.swift; sourceTree = "<group>"; };
 		D0F2F7D6E8D8DC02D717C793 /* DisplayLayoutPlannerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplayLayoutPlannerTests.swift; sourceTree = "<group>"; };
+		D6D7EFF9123953F4DA068C6B /* ControlService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlService.swift; sourceTree = "<group>"; };
 		DAE138D21A8458708EED3D66 /* TargetDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TargetDetailView.swift; sourceTree = "<group>"; };
 		E847FAC3FCF45C514C0FF2F1 /* Activation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Activation.swift; sourceTree = "<group>"; };
 		E85E3D610B3B11FF75E90D78 /* MonoramaTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MonoramaTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -158,12 +173,21 @@
 			path = Activation;
 			sourceTree = "<group>";
 		};
+		966C869AC3C89425A7D0AE50 /* CLI */ = {
+			isa = PBXGroup;
+			children = (
+				9E082D8C021F42CED048B114 /* main.swift */,
+			);
+			path = CLI;
+			sourceTree = "<group>";
+		};
 		A0007704498BA64A247EAD98 /* Monorama */ = {
 			isa = PBXGroup;
 			children = (
 				EABEDAE6B7846BD720DAD2EA /* Info.plist */,
 				5F108AFB05C58B6A3D0C338C /* Activation */,
 				39FBCBD93603FE5CCAA6161D /* App */,
+				AC892B218EFD0DCD6C76D19B /* Control */,
 				52162B11B6F6127479D3DE64 /* Domain */,
 				26AFB86D9F7E9B519DEE702E /* Persistence */,
 				E2CBEE7032139E89549A0CBD /* Services */,
@@ -172,10 +196,20 @@
 			path = Monorama;
 			sourceTree = "<group>";
 		};
+		AC892B218EFD0DCD6C76D19B /* Control */ = {
+			isa = PBXGroup;
+			children = (
+				293E025D1F868331B154ED15 /* ControlServer.swift */,
+				D6D7EFF9123953F4DA068C6B /* ControlService.swift */,
+			);
+			path = Control;
+			sourceTree = "<group>";
+		};
 		C2EFC335927836E2BC225B12 /* Products */ = {
 			isa = PBXGroup;
 			children = (
 				3645F723652D40CB5A9DC2A0 /* Monorama.app */,
+				7C170041A762C98AE62C8CA8 /* MonoramaCLI */,
 				E85E3D610B3B11FF75E90D78 /* MonoramaTests.xctest */,
 			);
 			name = Products;
@@ -208,11 +242,22 @@
 			path = Services;
 			sourceTree = "<group>";
 		};
+		E2F528CC583852C9DBD514C4 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				AEA66CF377EAC778E4DE3FD1 /* ControlClient.swift */,
+				3F0D8E450BC8F005E7B4B540 /* ControlProtocol.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
 		F3DB920AE56D804A545D83F1 = {
 			isa = PBXGroup;
 			children = (
+				966C869AC3C89425A7D0AE50 /* CLI */,
 				A0007704498BA64A247EAD98 /* Monorama */,
 				FB82941732768426A6E026EC /* MonoramaTests */,
+				E2F528CC583852C9DBD514C4 /* Shared */,
 				C2EFC335927836E2BC225B12 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -222,6 +267,7 @@
 			children = (
 				68148CBB57F8262397F46B6E /* ActivationTests.swift */,
 				850D5CFC3C4CC7596A6F2520 /* AppModelTests.swift */,
+				985FD7BA6B16DB0A1C19841B /* ControlTests.swift */,
 				F0D4BA37AF5BE05970037864 /* DDCInputTests.swift */,
 				D0F2F7D6E8D8DC02D717C793 /* DisplayLayoutPlannerTests.swift */,
 				AAFAD91EF8075684CEFCB224 /* LayoutTests.swift */,
@@ -238,6 +284,23 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		76C6BA1047A680496B7A57D0 /* MonoramaCLI */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 014F0312CDC82549E9FBAE3C /* Build configuration list for PBXNativeTarget "MonoramaCLI" */;
+			buildPhases = (
+				5ABC6AB5229194EFA2A0741F /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MonoramaCLI;
+			packageProductDependencies = (
+			);
+			productName = MonoramaCLI;
+			productReference = 7C170041A762C98AE62C8CA8 /* MonoramaCLI */;
+			productType = "com.apple.product-type.tool";
+		};
 		AECD57DA41E8D3CA66F4B602 /* MonoramaTests */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = D89EE81B396EF2C7B0907B6F /* Build configuration list for PBXNativeTarget "MonoramaTests" */;
@@ -282,6 +345,10 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
+					76C6BA1047A680496B7A57D0 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
 					AECD57DA41E8D3CA66F4B602 = {
 						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
@@ -308,6 +375,7 @@
 			targets = (
 				BA6B9B95FB38617A9A8C3015 /* Monorama */,
 				AECD57DA41E8D3CA66F4B602 /* MonoramaTests */,
+				76C6BA1047A680496B7A57D0 /* MonoramaCLI */,
 			);
 		};
 /* End PBXProject section */
@@ -319,6 +387,7 @@
 			files = (
 				2E80E144E88BEC69C75A5F0F /* ActivationTests.swift in Sources */,
 				DDAF1D35069F065CDAAE8311 /* AppModelTests.swift in Sources */,
+				207772148D10CD1EE6D1A6D5 /* ControlTests.swift in Sources */,
 				037A9F61E36D9B103465A2ED /* DDCInputTests.swift in Sources */,
 				94D4F0C315C6353062D490CB /* DisplayLayoutPlannerTests.swift in Sources */,
 				FE90D5D122128C1FC99EDA6B /* Fakes.swift in Sources */,
@@ -331,6 +400,16 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		5ABC6AB5229194EFA2A0741F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				41615A37908B8B7CD9867F53 /* ControlClient.swift in Sources */,
+				F0AC23DFD9555CEC002D37AB /* ControlProtocol.swift in Sources */,
+				A65854AEA0F81FF5F4609E76 /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		C5E95153FAF58CBCD8AC35C8 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -338,6 +417,10 @@
 				1EA9DE6A15185239E418A7A5 /* Activation.swift in Sources */,
 				17A07932E5A6D933012FA510 /* ActivationCoordinator.swift in Sources */,
 				04085231C72BFF17DA7B6232 /* AppModel.swift in Sources */,
+				D82AC3B270502159D92EC50A /* ControlClient.swift in Sources */,
+				2764702EC365702C97242717 /* ControlProtocol.swift in Sources */,
+				15CA2BD35D68AE2C3762CF63 /* ControlServer.swift in Sources */,
+				4C4463A5942B6BCF7163B833 /* ControlService.swift in Sources */,
 				6B171CA780B05857F02FAEC8 /* CoreGraphicsDisplayService.swift in Sources */,
 				4A3FD82F2A07CAF9E84EA789 /* DDCInputController.swift in Sources */,
 				31014C0B94917244D223932B /* DisplayCanvasView.swift in Sources */,
@@ -509,6 +592,22 @@
 			};
 			name = Debug;
 		};
+		20F63E062B3FDDC111D72C4F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.monorama.MonoramaCLI;
+				PRODUCT_MODULE_NAME = MonoramaCLI;
+				PRODUCT_NAME = monorama;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
 		55B44FC09D73B6D67A9A1529 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -560,6 +659,22 @@
 			};
 			name = Release;
 		};
+		FB459100479017FDD5A1BB7C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.monorama.MonoramaCLI;
+				PRODUCT_MODULE_NAME = MonoramaCLI;
+				PRODUCT_NAME = monorama;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
 		FD6C372697301EF80438802E /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -580,6 +695,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		014F0312CDC82549E9FBAE3C /* Build configuration list for PBXNativeTarget "MonoramaCLI" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FB459100479017FDD5A1BB7C /* Debug */,
+				20F63E062B3FDDC111D72C4F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		044ABC8723B536D783238E10 /* Build configuration list for PBXNativeTarget "Monorama" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (

@@ -8,6 +8,7 @@ final class AppModel: ObservableObject {
     private let inputs: MonitorInputServicing
     private let coordinator: ActivationCoordinator
     private let topologyMonitor: TopologyMonitoring?
+    private let controlServer: ControlServer?
     private let activationQueue = DispatchQueue(label: "dev.monorama.activation")
 
     private var topologyGate = TopologyTriggerGate()
@@ -35,12 +36,14 @@ final class AppModel: ObservableObject {
         store: ProfileStoring = FileProfileStore(fileURL: FileProfileStore.defaultURL()),
         displays: DisplayServicing = CoreGraphicsDisplayService(),
         inputs: MonitorInputServicing = DDCInputController(),
-        topologyMonitor: TopologyMonitoring? = TopologyMonitor()
+        topologyMonitor: TopologyMonitoring? = TopologyMonitor(),
+        controlServer: ControlServer? = nil
     ) {
         self.store = store
         self.displays = displays
         self.inputs = inputs
         self.topologyMonitor = topologyMonitor
+        self.controlServer = controlServer
         let loadedSettings = SettingsCoder.load()
         settings = loadedSettings
         coordinator = ActivationCoordinator(
@@ -62,6 +65,7 @@ final class AppModel: ObservableObject {
         hasStarted = true
         reloadProfiles()
         refreshDisplays()
+        controlServer?.start(model: self)
         handleTopologyEvent(.launch)
     }
 
@@ -152,6 +156,23 @@ final class AppModel: ObservableObject {
                 self.finish(report)
             }
         }
+    }
+
+    /// Runs a manual activation and waits for the report. Returns nil when
+    /// another activation is already in progress.
+    func activateAndWait(_ profile: Profile) async -> ActivationReport? {
+        guard !isActivating else { return nil }
+        isActivating = true
+        refreshDisplays()
+        let coordinator = self.coordinator
+        let report = await withCheckedContinuation { continuation in
+            activationQueue.async {
+                continuation.resume(returning: coordinator.activate(profile: profile, trigger: .manual))
+            }
+        }
+        isActivating = false
+        finish(report)
+        return report
     }
 
     func activateSelectedProfile() {

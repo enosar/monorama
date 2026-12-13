@@ -2,7 +2,7 @@ import SwiftUI
 
 @main
 struct MonoramaApp: App {
-    @StateObject private var model = AppModel()
+    @StateObject private var model = AppModel(controlServer: ControlServer())
 
     var body: some Scene {
         MenuBarExtra {

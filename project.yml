@@ -23,6 +23,7 @@ targets:
     platform: macOS
     sources:
       - path: Monorama
+      - path: Shared
     info:
       path: Monorama/Info.plist
       properties:
@@ -54,11 +55,25 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: dev.monorama.MonoramaTests
         GENERATE_INFOPLIST_FILE: true
 
+  MonoramaCLI:
+    type: tool
+    platform: macOS
+    sources:
+      - path: CLI
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_NAME: monorama
+        PRODUCT_MODULE_NAME: MonoramaCLI
+        PRODUCT_BUNDLE_IDENTIFIER: dev.monorama.MonoramaCLI
+        CODE_SIGN_IDENTITY: "-"
+
 schemes:
   Monorama:
     build:
       targets:
         Monorama: all
+        MonoramaCLI: all
         MonoramaTests: [test]
     run:
       config: Debug
