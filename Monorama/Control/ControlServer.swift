@@ -64,11 +64,16 @@ final class ControlServer {
 
         let directory = socketURL.deletingLastPathComponent()
         do {
-            let directoryExists = fileManager.fileExists(atPath: directory.path)
             try fileManager.createDirectory(at: directory, withIntermediateDirectories: true)
-            if !directoryExists {
-                try fileManager.setAttributes([.posixPermissions: 0o700], ofItemAtPath: directory.path)
+            var isDirectory: ObjCBool = false
+            guard fileManager.fileExists(atPath: directory.path, isDirectory: &isDirectory),
+                  isDirectory.boolValue
+            else {
+                close(fd)
+                markStopped()
+                return
             }
+            try fileManager.setAttributes([.posixPermissions: 0o700], ofItemAtPath: directory.path)
         } catch {
             close(fd)
             markStopped()
@@ -91,9 +96,8 @@ final class ControlServer {
             markStopped()
             return
         }
-        socketURL.path.withCString { _ = chmod($0, 0o600) }
-
-        guard listen(fd, 8) == 0 else {
+        let chmodResult = socketURL.path.withCString { chmod($0, 0o600) }
+        guard chmodResult == 0, listen(fd, 8) == 0 else {
             close(fd)
             removeSocketFile()
             markStopped()
@@ -127,6 +131,7 @@ final class ControlServer {
 
     private func handleClient(_ client: Int32) {
         defer { close(client) }
+        guard hasSameUser(client) else { return }
         setNoSigPipe(on: client)
         var timeout = timeval(tv_sec: 5, tv_usec: 0)
         _ = setsockopt(
@@ -216,6 +221,15 @@ final class ControlServer {
             &one,
             socklen_t(MemoryLayout<Int32>.size)
         )
+    }
+
+    /// The socket is already 0600 inside a 0700 directory. This check is
+    /// defense in depth against a misconfigured socket permission.
+    private func hasSameUser(_ fd: Int32) -> Bool {
+        var uid: uid_t = 0
+        var gid: gid_t = 0
+        guard getpeereid(fd, &uid, &gid) == 0 else { return false }
+        return uid == getuid()
     }
 
     private func removeSocketFile() {

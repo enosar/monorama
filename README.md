@@ -87,7 +87,7 @@ monorama activate "Desk"
 monorama activate --id 4B1D6C2E-8F3A-4A9A-9A5F-7C6A2F3E1D40
 ```
 
-The CLI only sends requests to the running app over a user-only socket. The app remains responsible for applying layouts and changing monitor inputs. `monorama` exits 0 on success, 1 when activation fails, 2 for usage errors, 3 when the app is not running, and 4 for communication errors.
+The CLI only sends requests to the running app over a user-only socket. The app remains responsible for applying layouts and changing monitor inputs. The socket is created with `0600` permissions inside a `0700` directory, and the server rejects connections from other users. This is a user boundary, not a privilege boundary: another process running as the same user can still connect or invoke the CLI. `monorama` exits 0 on success, 1 when activation fails, 2 for usage errors, 3 when the app is not running, and 4 for communication errors.
 
 ## Known limitations
 

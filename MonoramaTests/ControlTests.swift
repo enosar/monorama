@@ -1,4 +1,3 @@
-import Darwin
 import Foundation
 @testable import Monorama
 import XCTest
@@ -86,14 +85,19 @@ final class ControlTests: XCTestCase {
 
     // Invariants: INV-11.
     func testControlServerListsProfilesOverSocket() async throws {
-        let socketURL = URL(fileURLWithPath: "/tmp/monorama-\(UUID().uuidString.prefix(8)).sock")
+        let socketDirectory = URL(
+            fileURLWithPath: "/tmp/monorama-\(UUID().uuidString.prefix(8))",
+            isDirectory: true
+        )
+        try FileManager.default.createDirectory(at: socketDirectory, withIntermediateDirectories: true)
+        let socketURL = socketDirectory.appendingPathComponent("control.sock")
         let profile = profile()
         let model = try makeModel(profiles: [profile])
         let server = ControlServer(socketURL: socketURL)
         server.start(model: model)
         defer {
             server.stop()
-            socketURL.path.withCString { _ = unlink($0) }
+            try? FileManager.default.removeItem(at: socketDirectory)
         }
 
         let response = try await sendWithRetry(
@@ -103,6 +107,11 @@ final class ControlTests: XCTestCase {
 
         XCTAssertTrue(response.ok, response.message)
         XCTAssertEqual(response.profiles, [ControlProfile(id: profile.id, name: "Desk")])
+
+        let directoryAttributes = try FileManager.default.attributesOfItem(atPath: socketDirectory.path)
+        XCTAssertEqual((directoryAttributes[.posixPermissions] as? NSNumber)?.intValue, 0o700)
+        let socketAttributes = try FileManager.default.attributesOfItem(atPath: socketURL.path)
+        XCTAssertEqual((socketAttributes[.posixPermissions] as? NSNumber)?.intValue, 0o600)
     }
 
     private enum SocketWaitError: Error {
